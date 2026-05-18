@@ -1,0 +1,186 @@
+Perform a COMPLETE PRODUCT AUDIT of this live sports second-screen platform against the original project statement.
+
+PROJECT STATEMENT:
+"Design a system that enhances how users experience live sporting events beyond passive viewing. The solution should create meaningful second-screen interactions during matches, enabling fans to engage with key moments, participate in real-time activities, and feel more connected to the game as it unfolds."
+
+YOUR TASK:
+Do NOT rewrite the app.
+Do NOT redesign unnecessarily.
+Do NOT generate placeholder features.
+
+Instead:
+1. Audit the EXISTING implementation.
+2. Identify missing requirements.
+3. Verify every tab, component, interaction, animation, and API flow.
+4. Fix only broken, incomplete, disconnected, or non-functional areas.
+5. Ensure the product clearly satisfies the project statement.
+
+==================================================
+SECTION 1 — REQUIREMENT VALIDATION
+==================================================
+
+Check whether the platform successfully delivers:
+
+A. SECOND-SCREEN EXPERIENCE
+- Does the app feel designed for use DURING a live match?
+- Does it complement live viewing instead of replacing it?
+- Does it provide real-time engagement?
+
+B. MEANINGFUL INTERACTIONS
+Verify presence and quality of:
+- Live reactions
+- Match momentum
+- Interactive polls
+- Predictions
+- Fan participation
+- Real-time commentary
+- Event-triggered UI changes
+- Emotional engagement
+- Crowd/stadium atmosphere
+
+C. REAL-TIME EXPERIENCE
+Verify:
+- live updates
+- dynamic UI reactions
+- state synchronization
+- no stale data
+- smooth transitions
+- responsive updates
+
+D. FAN CONNECTION
+Verify whether users feel:
+- emotionally engaged
+- involved in the match
+- connected to moments
+- part of a live fan experience
+
+==================================================
+SECTION 2 — FULL TAB + FEATURE TESTING
+==================================================
+
+Test EVERY tab and screen.
+
+For EACH tab:
+- verify rendering
+- verify navigation
+- verify responsiveness
+- verify API integration
+- verify state management
+- verify loading states
+- verify empty states
+- verify animation behavior
+- verify accessibility basics
+- verify no console errors
+- verify no broken imports
+- verify no dead buttons
+- verify no fake interactions
+
+Check:
+- all buttons
+- all hover states
+- all modals
+- all cards
+- all animations
+- all transitions
+- all forms
+- all hooks
+- all API calls
+- all timers
+- all realtime updates
+
+==================================================
+SECTION 3 — UX + PRODUCT QUALITY
+==================================================
+
+Evaluate whether the app:
+- feels immersive
+- has a strong stadium atmosphere
+- maintains visual consistency
+- has coherent interaction design
+- avoids generic dashboard feel
+- creates excitement during key match moments
+
+Check:
+- typography consistency
+- color consistency
+- spacing consistency
+- animation consistency
+- mobile responsiveness
+- dark mode polish
+- visual hierarchy
+- performance issues
+
+==================================================
+SECTION 4 — TECHNICAL AUDIT
+==================================================
+
+Verify:
+- React hooks usage
+- state management quality
+- component organization
+- Tailwind implementation
+- CSS keyframe animation stability
+- API error handling
+- Express proxy stability
+- Anthropic API integration
+- memory leaks
+- unnecessary re-renders
+- performance bottlenecks
+
+Detect:
+- unused code
+- duplicated logic
+- broken imports
+- hydration issues
+- async issues
+- race conditions
+- bad loading patterns
+
+==================================================
+SECTION 5 — FINAL OUTPUT FORMAT
+==================================================
+
+Return results in EXACTLY this structure:
+
+1. PROJECT STATEMENT SCORE
+- Score out of 10
+- Explain WHY
+
+2. REQUIREMENTS COVERAGE
+- Fully implemented
+- Partially implemented
+- Missing
+
+3. TAB-BY-TAB STATUS
+For every tab:
+- Working correctly
+- Issues found
+- Fix applied
+
+4. CRITICAL ISSUES
+List all major problems affecting:
+- UX
+- functionality
+- realtime interaction
+- immersion
+
+5. FIXES IMPLEMENTED
+Describe ALL fixes made.
+
+6. FINAL VERDICT
+Answer clearly:
+"Does this project successfully satisfy the original project statement?"
+
+7. IMPROVEMENT SUGGESTIONS
+ONLY high-impact improvements.
+Maximum 5 suggestions.
+
+IMPORTANT RULES:
+- Do not give generic feedback.
+- Do not praise unnecessarily.
+- Be strict and product-focused.
+- Think like a hackathon judge + senior product reviewer.
+- Prioritize functionality and real user engagement.
+- Apply fixes directly where possible.
+- Keep existing design language intact.
+- Preserve dark stadium atmosphere and animation system.
