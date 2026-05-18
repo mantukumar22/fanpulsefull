@@ -1,0 +1,210 @@
+You now have approval to fully upgrade and polish this project into a high-quality hackathon/demo-ready live sports second-screen platform.
+
+IMPORTANT:
+Use ONLY up to 80% effort/resources/complexity.
+Prioritize HIGH IMPACT improvements.
+Avoid unnecessary rewrites.
+Avoid overengineering.
+Do NOT destroy existing design language.
+
+==================================================
+PRIMARY GOAL
+==================================================
+
+Transform this into a polished, immersive, realtime second-screen sports experience that strongly satisfies this statement:
+
+"Design a system that enhances how users experience live sporting events beyond passive viewing. The solution should create meaningful second-screen interactions during matches, enabling fans to engage with key moments, participate in real-time activities, and feel more connected to the game as it unfolds."
+
+The final product should feel:
+- immersive
+- realtime
+- emotionally engaging
+- interactive
+- premium
+- cinematic
+- responsive
+- hackathon-winning quality
+
+==================================================
+PRIORITY ORDER (VERY IMPORTANT)
+==================================================
+
+PRIORITY 1:
+Fix anything broken.
+- incorrect match data
+- dead tabs
+- broken buttons
+- fake scores
+- stale states
+- console errors
+- failed APIs
+- loading issues
+
+PRIORITY 2:
+Improve realtime sports engagement.
+- live match pulse
+- score change animations
+- wicket moment effects
+- momentum visualization
+- live fan reactions
+- prediction interactions
+- realtime event cards
+- dynamic commentary feel
+
+PRIORITY 3:
+Improve immersion and stadium atmosphere.
+- cinematic transitions
+- ambient glow effects
+- crowd-energy motion
+- subtle background animation
+- responsive lighting behavior
+- polished typography hierarchy
+- premium spacing/layout polish
+
+PRIORITY 4:
+Improve performance and UX.
+- smooth updates
+- optimized polling
+- remove unnecessary renders
+- improve responsiveness
+- improve mobile experience
+- better loading skeletons
+- graceful API fallback handling
+
+==================================================
+MANDATORY FEATURES TO VERIFY
+==================================================
+
+Ensure ALL of these work correctly:
+
+LIVE MATCH EXPERIENCE
+- real IPL matches
+- real teams
+- realtime score updates
+- overs/wickets/runs
+- live status
+- innings state
+- match timeline
+
+SECOND-SCREEN INTERACTIONS
+- live reactions
+- fan polls
+- predictions
+- engagement cards
+- key moment highlighting
+- momentum shifts
+- interactive elements
+
+IMMERSION
+- dark stadium atmosphere
+- cinematic animations
+- smooth transitions
+- emotional match presentation
+- premium sports broadcast feel
+
+TECHNICAL QUALITY
+- React hooks stable
+- no memory leaks
+- no duplicated state
+- no unnecessary API calls
+- Tailwind consistency
+- CSS keyframe stability
+- Express proxy functioning
+- Anthropic integration functioning
+
+==================================================
+ADVANCED POLISH (ONLY IF HIGH IMPACT)
+==================================================
+
+Add ONLY if lightweight and valuable:
+- score flash animations
+- wicket shockwave effect
+- live pulse indicators
+- crowd intensity meter
+- realtime excitement index
+- AI-generated key moment summaries
+- dynamic match mood system
+- halftime interaction state
+- smart empty states
+
+Avoid:
+- bloated architecture
+- excessive dependencies
+- unnecessary backend complexity
+- gimmicky animations
+- unused features
+
+==================================================
+STRICT DESIGN RULES
+==================================================
+
+Preserve:
+- dark stadium aesthetic
+- existing color system
+- existing typography direction
+- pure CSS keyframe animation philosophy
+- single-file simplicity where possible
+
+Design target:
+Think:
+ESPN x Formula 1 timing UI x modern sports broadcast package.
+
+NOT:
+generic admin dashboard.
+
+==================================================
+PERFORMANCE RULES
+==================================================
+
+Keep app:
+- fast
+- responsive
+- stable
+- lightweight
+
+Optimize:
+- API polling
+- render cycles
+- animation performance
+- mobile layout
+
+==================================================
+FINAL VALIDATION
+==================================================
+
+Before finishing:
+
+1. Test EVERY tab
+2. Test EVERY button
+3. Test EVERY API call
+4. Test mobile responsiveness
+5. Test loading/error states
+6. Test realtime updates
+7. Verify no fake match data remains
+8. Verify no console errors
+9. Verify all interactions feel intentional
+
+==================================================
+FINAL REPORT FORMAT
+==================================================
+
+Return:
+
+1. FEATURES IMPROVED
+2. BUGS FIXED
+3. REALTIME FEATURES VERIFIED
+4. UX IMPROVEMENTS
+5. PERFORMANCE IMPROVEMENTS
+6. DESIGN IMPROVEMENTS
+7. APIs CURRENTLY USED
+8. FILES MODIFIED
+9. REMAINING WEAKNESSES
+10. FINAL SCORE OUT OF 10
+11. FINAL HACKATHON READINESS VERDICT
+
+IMPORTANT:
+- Focus on quality over quantity.
+- Make the product feel COMPLETE.
+- Think like a hackathon judge.
+- Prioritize emotional engagement during live matches.
+- Use resources intelligently within 80% effort budget.
