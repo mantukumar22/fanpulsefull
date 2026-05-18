@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: claude
     description: Claude AI proxy operations
+  - name: cricket
+    description: Live IPL cricket data
 paths:
   /healthz:
     get:
@@ -26,6 +28,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /cricket/ipl:
+    get:
+      operationId: getIplMatches
+      tags: [cricket]
+      summary: Get live IPL match data
+      responses:
+        "200":
+          description: IPL match data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IplMatchesResponse"
+        "500":
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaudeError"
   /claude:
     post:
       operationId: callClaude
@@ -86,3 +106,64 @@ components:
       properties:
         error:
           type: string
+    IplInnings:
+      type: object
+      required: [team, runs, wickets, overs]
+      properties:
+        team:
+          type: string
+        runs:
+          type: string
+        wickets:
+          type: string
+        overs:
+          type: string
+    IplMatch:
+      type: object
+      required: [id, ms, series, t1, t2, t1img, t2img, status, dateTimeGMT, innings]
+      properties:
+        id:
+          type: string
+        ms:
+          type: string
+          enum: [live, fixture, result]
+        series:
+          type: string
+        t1:
+          type: string
+        t2:
+          type: string
+        t1img:
+          type: string
+        t2img:
+          type: string
+        status:
+          type: string
+        dateTimeGMT:
+          type: string
+        innings:
+          type: array
+          items:
+            $ref: "#/components/schemas/IplInnings"
+    IplMatchesResponse:
+      type: object
+      required: [live, upcoming, recent, cachedAt]
+      properties:
+        live:
+          type: array
+          items:
+            $ref: "#/components/schemas/IplMatch"
+        upcoming:
+          type: array
+          items:
+            $ref: "#/components/schemas/IplMatch"
+        recent:
+          type: array
+          items:
+            $ref: "#/components/schemas/IplMatch"
+        featured:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/IplMatch"
+        cachedAt:
+          type: number

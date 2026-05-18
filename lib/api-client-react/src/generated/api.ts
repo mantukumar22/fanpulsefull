@@ -23,7 +23,8 @@ import type {
   ClaudeError,
   ClaudeInput,
   ClaudeResponse,
-  HealthStatus
+  HealthStatus,
+  IplMatchesResponse
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -104,6 +105,83 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getHealthCheckQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetIplMatchesUrl = () => {
+
+
+
+
+  return `/api/cricket/ipl`
+}
+
+/**
+ * @summary Get live IPL match data
+ */
+export const getIplMatches = async ( options?: RequestInit): Promise<IplMatchesResponse> => {
+
+  return customFetch<IplMatchesResponse>(getGetIplMatchesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetIplMatchesQueryKey = () => {
+    return [
+    `/api/cricket/ipl`
+    ] as const;
+    }
+
+
+export const getGetIplMatchesQueryOptions = <TData = Awaited<ReturnType<typeof getIplMatches>>, TError = ErrorType<ClaudeError>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getIplMatches>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetIplMatchesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getIplMatches>>> = ({ signal }) => getIplMatches({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getIplMatches>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetIplMatchesQueryResult = NonNullable<Awaited<ReturnType<typeof getIplMatches>>>
+export type GetIplMatchesQueryError = ErrorType<ClaudeError>
+
+
+/**
+ * @summary Get live IPL match data
+ */
+
+export function useGetIplMatches<TData = Awaited<ReturnType<typeof getIplMatches>>, TError = ErrorType<ClaudeError>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getIplMatches>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetIplMatchesQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

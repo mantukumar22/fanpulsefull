@@ -18,6 +18,82 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
+ * @summary Get live IPL match data
+ */
+export const GetIplMatchesResponse = zod.object({
+  "live": zod.array(zod.object({
+  "id": zod.string(),
+  "ms": zod.enum(['live', 'fixture', 'result']),
+  "series": zod.string(),
+  "t1": zod.string(),
+  "t2": zod.string(),
+  "t1img": zod.string(),
+  "t2img": zod.string(),
+  "status": zod.string(),
+  "dateTimeGMT": zod.string(),
+  "innings": zod.array(zod.object({
+  "team": zod.string(),
+  "runs": zod.string(),
+  "wickets": zod.string(),
+  "overs": zod.string()
+}))
+})),
+  "upcoming": zod.array(zod.object({
+  "id": zod.string(),
+  "ms": zod.enum(['live', 'fixture', 'result']),
+  "series": zod.string(),
+  "t1": zod.string(),
+  "t2": zod.string(),
+  "t1img": zod.string(),
+  "t2img": zod.string(),
+  "status": zod.string(),
+  "dateTimeGMT": zod.string(),
+  "innings": zod.array(zod.object({
+  "team": zod.string(),
+  "runs": zod.string(),
+  "wickets": zod.string(),
+  "overs": zod.string()
+}))
+})),
+  "recent": zod.array(zod.object({
+  "id": zod.string(),
+  "ms": zod.enum(['live', 'fixture', 'result']),
+  "series": zod.string(),
+  "t1": zod.string(),
+  "t2": zod.string(),
+  "t1img": zod.string(),
+  "t2img": zod.string(),
+  "status": zod.string(),
+  "dateTimeGMT": zod.string(),
+  "innings": zod.array(zod.object({
+  "team": zod.string(),
+  "runs": zod.string(),
+  "wickets": zod.string(),
+  "overs": zod.string()
+}))
+})),
+  "featured": zod.object({
+  "id": zod.string(),
+  "ms": zod.enum(['live', 'fixture', 'result']),
+  "series": zod.string(),
+  "t1": zod.string(),
+  "t2": zod.string(),
+  "t1img": zod.string(),
+  "t2img": zod.string(),
+  "status": zod.string(),
+  "dateTimeGMT": zod.string(),
+  "innings": zod.array(zod.object({
+  "team": zod.string(),
+  "runs": zod.string(),
+  "wickets": zod.string(),
+  "overs": zod.string()
+}))
+}).nullish(),
+  "cachedAt": zod.number()
+})
+
+
+/**
  * @summary Proxy a message to Claude AI
  */
 export const callClaudeBodyMaxTokensDefault = 150;

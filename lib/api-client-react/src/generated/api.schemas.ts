@@ -23,3 +23,40 @@ export interface ClaudeError {
   error: string;
 }
 
+export interface IplInnings {
+  team: string;
+  runs: string;
+  wickets: string;
+  overs: string;
+}
+
+export type IplMatchMs = typeof IplMatchMs[keyof typeof IplMatchMs];
+
+
+export const IplMatchMs = {
+  live: 'live',
+  fixture: 'fixture',
+  result: 'result',
+} as const;
+
+export interface IplMatch {
+  id: string;
+  ms: IplMatchMs;
+  series: string;
+  t1: string;
+  t2: string;
+  t1img: string;
+  t2img: string;
+  status: string;
+  dateTimeGMT: string;
+  innings: IplInnings[];
+}
+
+export interface IplMatchesResponse {
+  live: IplMatch[];
+  upcoming: IplMatch[];
+  recent: IplMatch[];
+  featured?: IplMatch | null;
+  cachedAt: number;
+}
+
