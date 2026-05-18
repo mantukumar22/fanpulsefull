@@ -1,0 +1,295 @@
+Build a complete single-file React app called "FanPulse" — an AI-powered live sports 
+second-screen experience. Stack: React with hooks, Tailwind CSS (CDN, utility classes 
+only), inline CSS variables, Anthropic API (claude-sonnet-4-20250514), pure CSS keyframe 
+animations. No build tools — run directly in browser via CDN React + Babel standalone.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FILE STRUCTURE — create exactly these files:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+index.html        ← single entry point, loads everything
+App.jsx           ← main React component  
+api.js            ← all Anthropic API call functions
+constants.js      ← initial data, CSS keyframes string
+.env              ← ANTHROPIC_API_KEY=your_key_here
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DESIGN SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CSS variables (inject via <style> in index.html):
+  --bg: #0a0a0f
+  --surface: #12121a
+  --card: #1a1a2e
+  --accent: #ff6b35
+  --accent2: #00d4ff
+  --text: #f0f0f0
+  --muted: #6b7280
+  --success: #22c55e
+  --danger: #ef4444
+
+Google Fonts (add <link> in <head>):
+  Rajdhani:700 — headings/display
+  Inter:400,500 — body text
+
+Overall vibe: dark stadium scoreboard meets Discord live chat.
+Dense, alive, electric. Every section should feel like it's
+breathing with real-time data.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LAYOUT (2-column CSS Grid on desktop, stack on mobile <768px)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────┐
+│  HEADER — Match info + Hype Meter + LIVE dot │
+├─────────────────┬───────────────────────────┤
+│                 │   PANEL A: PULSE POLL      │
+│  LIVE MOMENTS   ├───────────────────────────┤
+│  FEED           │   PANEL B: HOT TAKE BATTLE │
+│  (left 40%)     ├───────────────────────────┤
+│                 │   PANEL C: PREDICTIONS     │
+└─────────────────┴───────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1 — HEADER BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- "FANPULSE" logo in Rajdhani bold + pulsing red circle (CSS animation)
+- Match display: "Manchester City vs Arsenal  |  67'  |  2–1"
+- CROWD HYPE bar: label "CROWD HYPE" + percentage number + 
+  animated fill bar in --accent color
+- hypeLevel state starts at 72, fluctuates ±5 randomly every 3s 
+  via setInterval in useEffect
+- Bar width transition: CSS transition: width 0.8s ease
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2 — LIVE MOMENTS FEED (left column)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Header: "⚡ LIVE MOMENTS" in Rajdhani
+
+Moment card layout:
+  [emoji badge] [minute'] [bold text description]
+  slide-in from left animation on mount (slideInLeft keyframe)
+  border-left: 3px solid --accent for goals
+  border-left: 3px solid #facc15 for yellow cards
+  border-left: 3px solid --danger for red cards
+
+Initial 4 moments hardcoded:
+  {min:67, emoji:"⚽", text:"GOAL! Haaland thunderbolt from 25 yards!", type:"goal"}
+  {min:54, emoji:"🟨", text:"Yellow card Saliba — late challenge on Foden", type:"yellow_card"}
+  {min:41, emoji:"🥅", text:"Raya fingertips wide! City almost doubled lead", type:"near_miss"}
+  {min:23, emoji:"⚽", text:"GOAL! Bernardo Silva taps in — 1-0 City", type:"goal"}
+
+Every 20 seconds: call Anthropic API → prepend new moment → keep max 8 shown
+
+API call for new moment:
+  system: "You are a live football commentator AI. Return ONE match moment as 
+           raw JSON only, no markdown, no explanation:
+           {\"minute\":NUMBER,\"emoji\":\"SINGLE_EMOJI\",
+           \"text\":\"exciting description under 20 words\",
+           \"type\":\"goal|yellow_card|red_card|near_miss|substitution\"}"
+  user: "Generate a random exciting moment. Match: Man City vs Arsenal, 
+         67th minute, score 2-1 City."
+  model: claude-sonnet-4-20250514, max_tokens: 100
+
+On API failure → use random fallback from a hardcoded array of 5 moments.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3A — PULSE POLL (top right panel)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Header: "🔥 PULSE POLL" + countdown timer
+
+Timer: circular SVG arc (r=20, cx=24, cy=24, strokeDasharray=125)
+  stroke depletes over 30s. Color --accent. Updates every 1s.
+
+Poll state: { question, options:[3], votes:[3 numbers], timeLeft:30, revealed:false }
+
+Option button: shows option text + current vote count
+  On click → increment that vote, disable all buttons, set revealed:true
+
+On revealed:true → 
+  animate vote bars expanding (barFill keyframe, 0.6s)
+  show winner option with glowing border (glowPulse keyframe)
+  trigger confetti: 12 colored divs with random --dx/--dy CSS vars,
+    confetti-fly keyframe, 0.8s, removes after animation
+
+After 5s on revealed → fetch NEW poll from API:
+  system: "Generate a football fan poll as raw JSON only:
+           {\"question\":\"...\",\"options\":[\"opt1\",\"opt2\",\"opt3\"]}"
+  user: "Match: Man City vs Arsenal, 67th min, 2-1 City, Haaland just scored"
+  max_tokens: 80
+  Reset timer to 30, votes to [0,0,0], revealed:false
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3B — HOT TAKE BATTLE (middle right panel)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Header: "🎤 HOT TAKE BATTLE"
+
+Input: textarea placeholder "Drop your hot take... (120 chars max)"
+  maxLength=120, character countdown shown below
+
+Button: "SUBMIT TAKE" — background --accent, Rajdhani bold, hover scale(1.03)
+
+On submit:
+  1. Show typing indicator: 3 dots with bounceTyping animation (stagger 0.15s delay)
+  2. Call Anthropic API:
+     system: "You are a savage but funny sports pundit AI judge. Rate this 
+              fan hot take in max 2 sentences, under 35 words. Use emoji 
+              ratings: 🔥🔥🔥 (fire), 🔥🔥 (decent), ❄️ (cold take). 
+              Be brutally entertaining."
+     user: "Hot take: '[user input]' | Match: Man City vs Arsenal, 67', 2-1 City"
+     max_tokens: 120
+  3. Hide typing dots, show AI response in card with 🤖 avatar
+     Card style: border 1px solid --accent2, subtle --accent2 glow
+
+State: hotTake(string), submittedTake(string), aiJudgment(string), judging(bool)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3C — PREDICTION TRACKER (bottom right panel)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Header: "🎯 YOUR PREDICTIONS" + "X/3 locked" counter
+
+3 prediction cards:
+  "Haaland scores again"
+  "A red card before 90'"
+  "City wins by 2+ goals"
+
+Each card: YES button (--success color) | NO button (--danger color)
+On pick → lock card (disable buttons), show ✓ checkmark with 
+  scale(1→1.3→1) bounce animation, card border changes to picked color
+
+When all 3 locked → show "GET AI INSIGHT" button (--accent2 color, glowing)
+
+On GET AI INSIGHT click:
+  Show loading spinner (pure CSS rotating border, 1s linear infinite)
+  Call API:
+    system: "You are a football analytics AI. Give a sharp 2-sentence 
+             prediction insight. Under 45 words. Be confident and specific."
+    user: "Fan predictions: [list picks]. Match: Man City vs Arsenal, 
+           67 mins, 2-1 City"
+    max_tokens: 120
+  Show response in card with cyan (--accent2) glowing border
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALL CSS KEYFRAMES (inject into <style> tag in index.html)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+@keyframes slideInLeft {
+  from { transform: translateX(-60px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes pulseDot {
+  0%,100% { opacity:1; transform:scale(1);   }
+  50%      { opacity:.3; transform:scale(.7); }
+}
+@keyframes bounceTyping {
+  0%,80%,100% { transform:translateY(0);   }
+  40%          { transform:translateY(-8px); }
+}
+@keyframes confettiFly {
+  0%   { transform:translate(0,0) scale(1); opacity:1; }
+  100% { transform:translate(var(--dx),var(--dy)) scale(0); opacity:0; }
+}
+@keyframes glowPulse {
+  0%,100% { box-shadow:0 0 6px var(--accent);              }
+  50%      { box-shadow:0 0 20px var(--accent),
+                        0 0 40px var(--accent); }
+}
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+@keyframes fadeSlideUp {
+  from { transform:translateY(12px); opacity:0; }
+  to   { transform:translateY(0);    opacity:1; }
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ANTHROPIC API CALL PATTERN (use in api.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+export async function callClaude({ system, user, max_tokens = 150 }) {
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens,
+        system,
+        messages: [{ role: "user", content: user }]
+      })
+    });
+    const data = await res.json();
+    return data.content?.[0]?.text ?? null;
+  } catch {
+    return null;
+  }
+}
+
+For JSON responses: wrap JSON.parse in try/catch, 
+strip markdown fences before parsing:
+  text.replace(/```json|```/g, "").trim()
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REACT STATE ARCHITECTURE (in App.jsx)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+const [moments, setMoments]           = useState(INITIAL_MOMENTS)
+const [hypeLevel, setHypeLevel]       = useState(72)
+const [poll, setPoll]                 = useState(INITIAL_POLL)
+const [hotTake, setHotTake]           = useState("")
+const [submittedTake, setSubmittedTake] = useState("")
+const [aiJudgment, setAiJudgment]     = useState(null)
+const [judging, setJudging]           = useState(false)
+const [predictions, setPredictions]   = useState(INITIAL_PREDICTIONS)
+const [aiInsight, setAiInsight]       = useState(null)
+const [loadingInsight, setLoadingInsight] = useState(false)
+const [confetti, setConfetti]         = useState(false)
+
+useEffect hooks:
+  1. hype fluctuation — setInterval 3000ms
+  2. moment auto-generator — setInterval 20000ms  
+  3. poll countdown — setInterval 1000ms, on 0 → auto-reveal
+  All return cleanup functions (clearInterval)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPLIT-SPECIFIC NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Add ANTHROPIC_API_KEY to Replit Secrets (not .env file directly)
+- Access in server: process.env.ANTHROPIC_API_KEY
+- If using Vite template: create a /api proxy route in server.js 
+  to avoid exposing API key in browser
+- If pure HTML/CDN: use a simple Express server.js as proxy:
+
+  app.post('/api/claude', async (req, res) => {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': process.env.ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify(req.body)
+    });
+    res.json(await response.json());
+  });
+
+  Then in frontend api.js, call '/api/claude' instead of 
+  the Anthropic URL directly.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUALITY BAR — the app must feel:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Alive — something changes every few seconds without user input
+✓ Urgent — the 30s poll timer creates real pressure  
+✓ Smart — AI responses feel contextual, not generic
+✓ Polished — no layout breaks, smooth animations, no flicker
+✓ Demostrable — judges can interact with all 3 panels in 60 seconds
+
+Build the complete working app now.

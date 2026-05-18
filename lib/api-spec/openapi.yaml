@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: claude
+    description: Claude AI proxy operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,30 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /claude:
+    post:
+      operationId: callClaude
+      tags: [claude]
+      summary: Proxy a message to Claude AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClaudeInput"
+      responses:
+        "200":
+          description: Claude response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaudeResponse"
+        "500":
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaudeError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +59,30 @@ components:
           type: string
       required:
         - status
-
+    ClaudeInput:
+      type: object
+      required:
+        - system
+        - user
+      properties:
+        system:
+          type: string
+        user:
+          type: string
+        max_tokens:
+          type: integer
+          default: 150
+    ClaudeResponse:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+    ClaudeError:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
