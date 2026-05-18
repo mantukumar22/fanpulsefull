@@ -1,0 +1,165 @@
+CRITICAL ISSUE:
+The website is showing incorrect/fake IPL match information.
+
+I need a COMPLETE LIVE DATA AUDIT and FIX.
+
+GOAL:
+Ensure the platform displays REAL IPL matches, REAL teams, REAL live scores, REAL schedules, and REAL match states.
+
+==================================================
+STEP 1 — IDENTIFY CURRENT DATA SOURCE
+==================================================
+
+First inspect the ENTIRE codebase and determine:
+
+1. Which API is currently being used?
+2. Which files handle sports data?
+3. Which files contain mock/fake/hardcoded match data?
+4. Is fallback demo data overriding real API responses?
+5. Is cached data being rendered incorrectly?
+6. Are there duplicate data sources?
+7. Is live polling/websocket functioning?
+
+Return:
+- API provider name
+- API endpoints
+- polling interval
+- data flow architecture
+- files involved
+- environment variables used
+
+==================================================
+STEP 2 — VERIFY IPL LIVE DATA SUPPORT
+==================================================
+
+Check whether the current API supports:
+- IPL live scores
+- real-time updates
+- scorecards
+- wickets
+- overs
+- innings
+- commentary
+- schedules
+- toss results
+- player stats
+- match status
+
+If current API is weak/inaccurate:
+RECOMMEND BETTER APIs.
+
+==================================================
+STEP 3 — RECOMMEND BEST CRICKET LIVE APIs
+==================================================
+
+Compare:
+- Cricbuzz unofficial APIs
+- CricAPI
+- SportRadar
+- RapidAPI cricket APIs
+- ESPN Cricinfo feeds
+- API-Sports Cricket
+- Roanuz Cricket API
+
+For EACH:
+- pricing
+- free tier
+- IPL support
+- live latency
+- reliability
+- update speed
+- documentation quality
+- rate limits
+- websocket support
+- easiest integration
+
+Then recommend:
+1 BEST FREE OPTION
+1 BEST PRODUCTION OPTION
+
+==================================================
+STEP 4 — FIX THE APP
+==================================================
+
+Replace ALL fake/mock/incorrect match data.
+
+Requirements:
+- only real IPL matches
+- only real team names
+- real schedules
+- real scores
+- live status updates
+- correct logos
+- correct match timings
+- timezone-safe rendering
+
+Ensure:
+- loading states work
+- API failures handled gracefully
+- stale data prevented
+- polling optimized
+- no duplicate requests
+- no console errors
+
+==================================================
+STEP 5 — REALTIME ENGINE
+==================================================
+
+Implement or verify:
+- auto refresh polling
+OR
+- websocket/live stream updates
+
+Recommended refresh:
+15s–30s for live matches.
+
+Ensure:
+- smooth UI updates
+- no flashing
+- animated score transitions
+- preserved stadium atmosphere styling
+
+==================================================
+STEP 6 — DEBUGGING + VALIDATION
+==================================================
+
+Test:
+- live matches
+- upcoming matches
+- completed matches
+- no-match state
+- API failure state
+- slow network state
+
+Verify:
+- all tabs receive correct live data
+- no broken hooks
+- no stale state
+- no memory leaks
+- no race conditions
+
+==================================================
+STEP 7 — FINAL REPORT
+==================================================
+
+Return:
+
+1. CURRENT API FOUND
+2. PROBLEMS DETECTED
+3. MOCK DATA FILES REMOVED
+4. NEW API IMPLEMENTED
+5. FILES CHANGED
+6. LIVE DATA STATUS
+7. POLLING STRATEGY
+8. REMAINING LIMITATIONS
+9. COST ESTIMATE
+10. FINAL VERDICT:
+"Is the app now using real IPL live data correctly?"
+
+IMPORTANT:
+- Keep existing UI design.
+- Keep dark stadium atmosphere.
+- Keep animation system.
+- Do NOT redesign components unnecessarily.
+- Focus ONLY on accurate realtime cricket data integration.
+- Optimize for low API cost and low token usage.
