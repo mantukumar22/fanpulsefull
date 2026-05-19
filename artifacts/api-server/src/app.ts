@@ -5,6 +5,8 @@ import router from "./routes";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
+import path from "path";
+app.use(express.static(path.join(__dirname, "../../fanpulse/dist")));
 
 app.use(
   pinoHttp({
